@@ -75,7 +75,7 @@ const ada: User = {
 };                              // nickname omitted — fine, it's optional
 
 ada.createdAt = new Date();     // ❌ readonly
-ada.role = "admin";             // ❌ not in the type — excess property
+ada.role = "admin";             // ❌ Property 'role' does not exist on type 'User'
 ```
 
 **Explanation:** Once `User` exists, every function that takes or returns one is checked against it, and editors autocomplete its fields everywhere. `?` makes the property's type `string | undefined` — callers must handle the absence. Defining interfaces for your core domain objects is the single highest-leverage TS habit.

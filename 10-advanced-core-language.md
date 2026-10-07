@@ -135,7 +135,7 @@ const totalCents = priceCents * qty;                       // exact: 5997
   { style: "currency", currency: "USD" });                  // "$59.97"
 
 // ❌ float money compounds errors:
-19.99 * 3                          // 59.96999999999999
+4.35 * 100                         // 434.99999999999994 — dollars→cents in floats
 ```
 
 **Explanation:** "Why is 0.1 + 0.2 !== 0.3?" is a top-five interview question; the answer is binary fractions, not a JS bug (Python and Java do the same). Practical rules: never compare floats with `===` (use an epsilon), and never *store or compute* money in floats — use integer minor units (cents) or a decimal library, mirroring SQL's `NUMERIC` rule (Topic 57).

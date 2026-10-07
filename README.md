@@ -216,6 +216,22 @@ The same fundamentals → advanced structure, for the C# language and the .NET p
 149. MediatR, CQRS & Architecture Vocabulary
 150. Production Toolkit: Polly, Health Checks & OpenAPI
 
+---
+
+## Beyond the 150 topics: review, practice and interview files
+
+These files reuse the material above rather than adding numbered topics. Open them once the matching part feels solid.
+
+| Files | What they are |
+| --- | --- |
+| [24](24-javascript-other-angles.md) · [25](25-typescript-other-angles.md) · [26](26-react-other-angles.md) · [27](27-csharp-other-angles.md) · [28](28-dotnet-other-angles.md) | **Other angles**: the same material again as a story, one analogy per concept, and diagrams. Use them when a part did not click the first time. |
+| [29](29-javascript-drills.md) · [31](31-typescript-drills.md) · [33](33-react-drills.md) · [35](35-csharp-drills.md) · [37](37-dotnet-drills.md) | **Drills**: many tiny predict-the-output snippets with the answer underneath. In 29, the 49 stated outputs that run offline were re-run on Node 22.16 (2026-10-06) and all match. The two `fetch` drills need a server. |
+| [30](30-javascript-workbook.md) · [32](32-typescript-workbook.md) · [34](34-react-workbook.md) · [36](36-csharp-workbook.md) · [38](38-dotnet-workbook.md) | **Workbooks**: build-it exercises (a cart, `groupBy`, a typed state machine, a minimal CRUD API…). |
+| [39](39-interview-prep-dotnet-react-azure.md) · [41](41-interview-prep-jd-round-two.md) | Interview prep for one fullstack .NET/React/Azure job description; 41 is the spoken-answer and flashcard follow-up to 39. |
+| [40](40-general-swe-interview-questions.md) | General CRUD-web interview questions: HTTP, databases, security. |
+| [42](42-csharp-dotnet-basics.md) | C# and .NET from zero (install, first program, anatomy). Read it *before* Part 19 if you have never run `dotnet`. |
+| [dotnet-crud-extension/](dotnet-crud-extension/README.md) | Topics 151–170: CRUD APIs in practice and production .NET CRUD. The extension calls them "Part 24" and "Part 25". Those numbers clash with files 24–25 here, so refer to them by folder name. |
+
 ## Suggested path
 
 **Weeks 1–2: JavaScript (Parts 1–5)**

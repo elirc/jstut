@@ -27,7 +27,7 @@ export function log(msg) { console.log(`[app] ${msg}`); }
 import { log } from "./logger.mjs";
 ```
 
-**Explanation:** Same idea, different syntax. Key behavioral differences: `require` is synchronous and can be called anywhere (even conditionally); `import` is static, hoisted, and analyzed before execution (enabling tree-shaking). ESM files can import CJS packages, but CJS can only load ESM via dynamic `import()`. New projects should set `"type": "module"` and use ESM; you'll still `require` your way through older codebases.
+**Explanation:** Same idea, different syntax. Key behavioral differences: `require` is synchronous and can be called anywhere (even conditionally); `import` is static, hoisted, and analyzed before execution (enabling tree-shaking). ESM files can import CJS packages. CJS loads ESM with dynamic `import()`, and since Node 22.12 (and 20.19) plain `require()` also works for ES modules that have no top-level `await`. New projects should set `"type": "module"` and use ESM; you'll still `require` your way through older codebases.
 
 ### Use case 2: built-in modules and the `node:` prefix
 
@@ -429,7 +429,7 @@ const asyncHandler = (fn) => (req, res, next) =>
 app.get("/legacy/:id", asyncHandler(async (req, res) => { /* ... */ }));
 ```
 
-**Explanation:** In Express 4 (still very common), a rejection inside an `async` handler is *silently lost* — the client hangs and the error vanishes. The `asyncHandler` wrapper (a closure + HOF, Topics 8–9, in four lines of production code) routes rejections into `next(err)` and thus the error middleware. Know which Express you're on.
+**Explanation:** In Express 4 (still very common), the router ignores the promise an `async` handler returns, so a rejection is never sent to your error middleware. The client never gets a response. On Node 15+ the rejection is also *unhandled*, and by default that terminates the whole process, dropping every other in-flight request (checked on Node 22.16 with a plain `http` server that calls an async handler the same way). The `asyncHandler` wrapper (a closure + HOF, Topics 8–9, in four lines of production code) routes rejections into `next(err)` and thus the error middleware. Know which Express you're on.
 
 ### Use case 2: don't block the loop; parallelize independent work
 

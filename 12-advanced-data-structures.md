@@ -240,7 +240,7 @@ tomorrow.setDate(tomorrow.getDate() + 1);   // handles month/year rollover corre
 const d = new Date("2026-06-11T15:30:00Z");
 
 new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" })
-  .format(d);                               // "Jun 11, 2026, 5:30 PM" (viewer's zone)
+  .format(d);                               // "Jun 11, 2026, 5:30 PM" for a viewer in UTC+2
 
 new Intl.DateTimeFormat("de-DE", { dateStyle: "full" }).format(d);
 // "Donnerstag, 11. Juni 2026" — locale handled for free
